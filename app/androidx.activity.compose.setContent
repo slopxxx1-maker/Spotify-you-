@@ -1,0 +1,84 @@
+package com.spotify.you
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+private val Purple = Color(0xFFB69CFF)
+private val Background = Color(0xFF17121F)
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            SpotifyYou()
+        }
+    }
+}
+
+@Composable
+fun SpotifyYou() {
+    MaterialTheme {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Background)
+                .padding(20.dp)
+        ) {
+            Text(
+                "Spotify You",
+                color = Purple,
+                fontSize = 30.sp
+            )
+
+            Spacer(Modifier.height(28.dp))
+
+            Text(
+                "Твоя музыка. Твой мир.",
+                color = Color.White,
+                fontSize = 23.sp
+            )
+
+            Spacer(Modifier.height(20.dp))
+
+            Text(
+                "Недавно прослушано",
+                color = Color.White,
+                fontSize = 19.sp
+            )
+
+            Spacer(Modifier.height(16.dp))
+
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(0xFF30263F)
+                ),
+                shape = RoundedCornerShape(24.dp)
+            ) {
+                Column(Modifier.padding(20.dp)) {
+                    Text("♫", color = Purple, fontSize = 40.sp)
+                    Text("Твоя любимая музыка", color = Color.White)
+                    Text("Скоро здесь появятся треки", color = Purple)
+                }
+            }
+
+            Spacer(Modifier.weight(1f))
+
+            Text(
+                "Главная     Поиск     Библиотека     Чат",
+                color = Purple,
+                fontSize = 14.sp
+            )
+        }
+    }
+}
